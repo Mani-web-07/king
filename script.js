@@ -158,7 +158,7 @@ function endGame() {
   clearInterval(timer);
 
   gameRunning = false;
-  clickBtn.disabled = true;
+  clickBtn.disabled = false;
   clickBtn.textContent = "PLAY AGAIN";
 
   if (score > bestScore) {
