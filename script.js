@@ -1,196 +1,243 @@
-// --- CODE LIBRARY DATA ---
-const codeLibrary = {
-    esp8266: {
-        title: "ESP8266 Motor Control",
-        code: `// --- ESP8266 Motor Driver Web Control ---
-#include <ESP8266WiFi.h>
 
-const char* ssid = "YOUR_WIFI_NAME";
-const char* password = "YOUR_PASSWORD";
+/* =================================
+   PIXELSTORM GAMING
+   MAIN JAVASCRIPT
+================================= */
 
-WiFiServer server(80);
+// 1. MOBILE NAVIGATION
 
-void setup() {
-    Serial.begin(115200);
-    pinMode(D1, OUTPUT);
-    pinMode(D2, OUTPUT);
-    WiFi.begin(ssid, password);
-    
-    while (WiFi.status() != WL_CONNECTED) {
-        delay(500);
-        Serial.print(".");
-    }
-    server.begin();
-}
+const menuBtn = document.getElementById("menuBtn");
+const nav = document.getElementById("nav");
 
-void loop() {
-    // Web server request handling logic
-}`
-    },
-    pythonServer: {
-        title: "Python Web Server",
-        code: `# --- Simple Local Python HTTP Server ---
-import http.server
-import socketserver
-
-PORT = 8000
-Handler = http.server.SimpleHTTPRequestHandler
-
-with socketserver.TCPServer(("", PORT), Handler) as httpd:
-    print("Serving on port:", PORT)
-    httpd.serve_forever()`
-    },
-    terminalCli: {
-        title: "Terminal CLI Script",
-        code: `// --- JavaScript Terminal Logic ---
-function handleCliCommand(event) {
-    if (event.key === 'Enter') {
-        const cmd = event.target.value.toLowerCase().trim();
-        if (cmd === 'help') {
-            console.log("Commands: help, clear, time");
-        }
-    }
-}`
-    },
-    darkMode: {
-        title: "Dark Mode Toggle",
-        code: `/* --- Dark Mode CSS Switch --- */
-body.dark-theme {
-    background-color: #121212;
-    color: #e0e0e0;
-}`
-    }
-};
-
-// --- SIDEBAR SELECTION FUNCTION ---
-function loadCodeSnippet(key, element) {
-    const snippetData = codeLibrary[key];
-    if (!snippetData) return;
-
-    document.getElementById('codeTitle').innerText = snippetData.title;
-    document.getElementById('codeSnippet').innerText = snippetData.code;
-
-    const menuItems = document.querySelectorAll('.menu-item');
-    menuItems.forEach(item => item.classList.remove('active'));
-    if (element) {
-        element.classList.add('active');
-    }
-}
-
-// Load default snippet on start
-document.addEventListener("DOMContentLoaded", () => {
-    loadCodeSnippet('esp8266', document.querySelector('.menu-item.active'));
+menuBtn.addEventListener("click", () => {
+  nav.classList.toggle("show");
 });
 
-// --- Dynamic Clock & Greeting ---
-function updateClockAndGreeting() {
-    const now = new Date();
-    const hours = now.getHours();
-    
-    let greetingText = "Good Evening!";
-    if (hours >= 5 && hours < 12) greetingText = "Good Morning!";
-    else if (hours >= 12 && hours < 17) greetingText = "Good Afternoon!";
-    else if (hours >= 17 && hours < 22) greetingText = "Good Evening!";
-    else greetingText = "Good Night!";
+document.querySelectorAll(".nav a").forEach(link => {
+  link.addEventListener("click", () => {
+    nav.classList.remove("show");
+  });
+});
 
-    const greetingElem = document.getElementById('greeting');
-    const clockElem = document.getElementById('clock');
-    
-    if (greetingElem) greetingElem.innerText = greetingText;
-    if (clockElem) clockElem.innerText = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-}
-updateClockAndGreeting();
-setInterval(updateClockAndGreeting, 1000);
 
-// --- Button Actions ---
-function changeText() {
-    const textElem = document.getElementById('text');
-    if (textElem) textElem.innerText = "Awesome! You clicked the button and updated the script live!";
+// 2. DARK AND LIGHT MODE
+
+const themeBtn = document.getElementById("themeBtn");
+
+let currentTheme = "dark";
+
+try {
+  currentTheme = localStorage.getItem("pixelstorm-theme") || "dark";
+} catch (error) {
+  console.log("Theme storage unavailable.");
 }
 
-function updateCharCount() {
-    const feedbackText = document.getElementById('feedbackText');
-    const charCount = document.getElementById('charCount');
-    if (feedbackText && charCount) {
-        charCount.innerText = feedbackText.value.length + " / 200 characters";
+function applyTheme() {
+  document.body.classList.toggle("light", currentTheme === "light");
+  themeBtn.textContent = currentTheme === "light" ? "🌙" : "☀️";
+}
+
+applyTheme();
+
+themeBtn.addEventListener("click", () => {
+  currentTheme = currentTheme === "dark" ? "light" : "dark";
+
+  applyTheme();
+
+  try {
+    localStorage.setItem("pixelstorm-theme", currentTheme);
+  } catch (error) {
+    console.log("Could not save theme.");
+  }
+});
+
+
+// 3. GAME SEARCH AND FILTERS
+
+const searchInput = document.getElementById("gameSearch");
+const gameCards = document.querySelectorAll(".game-card");
+const filterButtons = document.querySelectorAll(".filter");
+const emptyMessage = document.getElementById("emptyMessage");
+
+let selectedCategory = "all";
+
+function filterGames() {
+  const searchText = searchInput.value.toLowerCase().trim();
+  let visibleCount = 0;
+
+  gameCards.forEach(card => {
+    const name = card.dataset.name.toLowerCase();
+    const category = card.dataset.category;
+
+    const matchesSearch = name.includes(searchText);
+    const matchesCategory =
+      selectedCategory === "all" || category === selectedCategory;
+
+    const visible = matchesSearch && matchesCategory;
+
+    card.hidden = !visible;
+
+    if (visible) {
+      visibleCount++;
     }
+  });
+
+  emptyMessage.hidden = visibleCount !== 0;
 }
 
-// --- Theme Toggle ---
-function toggleTheme() {
-    const body = document.body;
-    body.classList.toggle('dark-theme');
-    
-    const btn = document.getElementById('themeToggleBtn');
-    if (body.classList.contains('dark-theme')) {
-        if (btn) btn.innerText = '☀️ Light Mode';
-        return "Dark mode enabled!";
-    } else {
-        if (btn) btn.innerText = '🌙 Dark Mode';
-        return "Light mode enabled!";
+searchInput.addEventListener("input", filterGames);
+
+filterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    filterButtons.forEach(item => item.classList.remove("active"));
+
+    button.classList.add("active");
+
+    selectedCategory = button.dataset.category;
+
+    filterGames();
+  });
+});
+
+
+// 4. CLICK CHALLENGE MINI GAME
+
+const clickBtn = document.getElementById("clickBtn");
+const scoreDisplay = document.getElementById("score");
+const timeDisplay = document.getElementById("time");
+const bestDisplay = document.getElementById("best");
+const gameMessage = document.getElementById("gameMessage");
+
+let score = 0;
+let timeLeft = 10;
+let gameRunning = false;
+let timer = null;
+
+let bestScore = 0;
+
+try {
+  bestScore = Number(localStorage.getItem("pixelstorm-best") || 0);
+} catch (error) {
+  console.log("Best score storage unavailable.");
+}
+
+bestDisplay.textContent = bestScore;
+
+function updateScore() {
+  scoreDisplay.textContent = score;
+  timeDisplay.textContent = timeLeft;
+  bestDisplay.textContent = bestScore;
+}
+
+function startGame() {
+  if (gameRunning) return;
+
+  score = 0;
+  timeLeft = 10;
+  gameRunning = true;
+
+  updateScore();
+
+  clickBtn.textContent = "CLICK AS FAST AS YOU CAN!";
+  clickBtn.disabled = false;
+
+  gameMessage.textContent = "Go! Go! Go!";
+
+  timer = setInterval(() => {
+    timeLeft--;
+
+    updateScore();
+
+    if (timeLeft <= 0) {
+      endGame();
     }
+  }, 1000);
 }
 
-// --- Terminal Logic ---
-function handleCliCommand(event) {
-    if (event.key === 'Enter') {
-        const inputField = document.getElementById('terminalInput');
-        const output = document.getElementById('terminalOutput');
-        if (!inputField || !output) return;
+function endGame() {
+  clearInterval(timer);
 
-        const rawCmd = inputField.value.trim();
-        const cmd = rawCmd.toLowerCase();
-        if (rawCmd === '') return;
+  gameRunning = false;
+  clickBtn.disabled = true;
+  clickBtn.textContent = "PLAY AGAIN";
 
-        const userLine = document.createElement('p');
-        userLine.innerHTML = `<span class="prompt">&gt;</span> ${rawCmd}`;
-        output.appendChild(userLine);
+  if (score > bestScore) {
+    bestScore = score;
 
-        const response = document.createElement('p');
-        response.className = 'response-text';
-
-        switch (cmd) {
-            case 'help':
-                response.innerText = "Available commands: 'help', 'about', 'clear', 'time', 'secret', 'theme'";
-                break;
-            case 'theme':
-            case 'dark':
-            case 'light':
-                response.innerText = toggleTheme();
-                break;
-            case 'about':
-                response.innerText = "This is a custom interactive web page hosted directly on GitHub Pages.";
-                break;
-            case 'time':
-                response.innerText = "Current system time: " + new Date().toLocaleTimeString();
-                break;
-            case 'clear':
-                output.innerHTML = "";
-                inputField.value = '';
-                return;
-            case 'secret':
-                response.innerHTML = "<span style='color: #00ff00;'>⚡ UNLOCKED: Dark Phonk mode activated! Terminal operational.</span>";
-                break;
-            default:
-                response.innerText = `Command not recognized: '${rawCmd}'. Type 'help' for a list of available commands.`;
-        }
-
-        output.appendChild(response);
-        inputField.value = '';
-        output.scrollTop = output.scrollHeight;
+    try {
+      localStorage.setItem("pixelstorm-best", bestScore);
+    } catch (error) {
+      console.log("Could not save best score.");
     }
+
+    gameMessage.textContent =
+      "🏆 New personal best! You scored " + score + "!";
+  } else {
+    gameMessage.textContent =
+      "Game over! Your score is " + score + ". Try again!";
+  }
+
+  updateScore();
 }
 
-// --- Copy Code Snippet Logic ---
-function copyCode() {
-    const codeSnippet = document.getElementById('codeSnippet');
-    if (!codeSnippet) return;
-    
-    navigator.clipboard.writeText(codeSnippet.innerText).then(() => {
-        const copyBtn = document.querySelector('.copy-btn');
-        if (copyBtn) {
-            copyBtn.innerText = 'Copied! ✅';
-            setTimeout(() => { copyBtn.innerText = 'Copy Code'; }, 2000);
-        }
-    });
-}
+clickBtn.addEventListener("click", () => {
+  if (!gameRunning) {
+    startGame();
+    return;
+  }
+
+  score++;
+  updateScore();
+});
+
+
+// 5. YOUTUBE CHANNEL LINK
+
+const youtubeLink = document.getElementById("youtubeLink");
+
+// Replace with your actual channel URL when ready.
+const YOUTUBE_URL = "";
+
+youtubeLink.addEventListener("click", event => {
+  if (!YOUTUBE_URL) {
+    event.preventDefault();
+    alert("Our YouTube channel is coming soon!");
+    return;
+  }
+
+  youtubeLink.href = YOUTUBE_URL;
+  youtubeLink.target = "_blank";
+  youtubeLink.rel = "noopener noreferrer";
+});
+
+
+// 6. CONTACT LINK
+
+const contactLink = document.getElementById("contactLink");
+
+// Add a suitable public contact page or supervised business email.
+const CONTACT_URL = "";
+
+contactLink.addEventListener("click", event => {
+  if (!CONTACT_URL) {
+    event.preventDefault();
+    alert("Contact information coming soon!");
+    return;
+  }
+
+  contactLink.href = CONTACT_URL;
+  contactLink.target = "_blank";
+  contactLink.rel = "noopener noreferrer";
+});
+
+
+// 7. AUTOMATIC COPYRIGHT YEAR
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+
+// 8. WEBSITE READY
+
+console.log("🎮 PIXELSTORM GAMING IS READY!");
+console.log("Welcome to the gaming world!");
