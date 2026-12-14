@@ -4,169 +4,128 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090d18">
-  <title>PixelStorm Gaming | Play. Explore. Level Up.</title>
-  <meta name="description" content="Explore gaming news, popular games, videos and fun mini-games at PixelStorm Gaming.">
+  <meta name="theme-color" content="#090914">
+  <title>Spidee_Den | Gaming Zone</title>
+  <meta name="description" content="Play free mini games at Spidee_Den Gaming Zone.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="navbar">
+    <a class="logo" href="#">Spidee<span>_Den</span></a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#games">Games</a>
+      <a href="#about">About</a>
+    </nav>
+    <button id="themeBtn" class="theme-btn" aria-label="Toggle theme">☀️</button>
+  </header>
 
-<header class="header">
-  <a href="#" class="logo">PIXEL<span>STORM</span></a>
-
-  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
-
-  <nav id="nav">
-    <a href="#home">Home</a>
-    <a href="#games">Games</a>
-    <a href="#challenge">Mini Game</a>
-    <a href="#videos">Videos</a>
-    <a href="#about">About</a>
-  </nav>
-
-  <button id="themeBtn" class="theme-btn" aria-label="Toggle theme">☀️</button>
-</header>
-
-<main>
-<section class="hero" id="home">
-  <div class="hero-content">
-    <p class="tag">WELCOME TO PIXELSTORM</p>
-    <h1>YOUR NEXT<br><span>GAMING</span> WORLD</h1>
-    <p>Discover games, explore gaming worlds and challenge yourself.</p>
-    <a href="#games" class="primary-btn">EXPLORE GAMES →</a>
-  </div>
-  <div class="hero-art">
-    <div class="hero-circle">🎮</div>
-    <span class="floating one">⚡</span>
-    <span class="floating two">👾</span>
-  </div>
-</section>
-
-<section class="section" id="games">
-  <div class="section-heading">
-    <p class="tag">EXPLORE YOUR FAVORITES</p>
-    <h2>POPULAR <span>GAMES</span></h2>
-  </div>
-
-  <input type="search" id="searchInput" placeholder="Search games..." aria-label="Search games">
-
-  <div class="filters">
-    <button class="filter active" data-category="all">All</button>
-    <button class="filter" data-category="action">Action</button>
-    <button class="filter" data-category="racing">Racing</button>
-    <button class="filter" data-category="sports">Sports</button>
-    <button class="filter" data-category="other">Other</button>
-  </div>
-
-  <div class="game-grid">
-
-    <article class="game-card" data-name="GTA V" data-category="action">
-      <img class="game-art" src="images/gta.jpg" alt="GTA V game artwork" loading="lazy">
-      <div class="game-info">
-        <span class="category">ACTION</span>
-        <h3>GTA V</h3>
-        <p>Explore an open-world adventure.</p>
-        <a href="https://www.rockstargames.com/gta-v" target="_blank" rel="noopener">Explore Game ↗</a>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">WELCOME TO THE GAMING ZONE</p>
+        <h1>PLAY. HAVE FUN.<br><span>LEVEL UP!</span></h1>
+        <p>Discover fun mini-games and challenge your skills at Spidee_Den.</p>
+        <a class="main-btn" href="#games">Explore Games ↓</a>
       </div>
-    </article>
+      <div class="hero-art" aria-hidden="true">🎮</div>
+    </section>
 
-    <article class="game-card" data-name="Minecraft" data-category="other">
-      <img class="game-art" src="images/minecraft.jpg" alt="Minecraft game artwork" loading="lazy">
-      <div class="game-info">
-        <span class="category">SANDBOX</span>
-        <h3>Minecraft</h3>
-        <p>Build, create and explore worlds.</p>
-        <a href="https://www.minecraft.net/" target="_blank" rel="noopener">Explore Game ↗</a>
+    <section class="games-section" id="games">
+      <div class="section-heading">
+        <p class="eyebrow">CHOOSE YOUR CHALLENGE</p>
+        <h2>Our <span>Games</span></h2>
+        <p>10 free mini-games. How many can you win?</p>
       </div>
-    </article>
 
-    <article class="game-card" data-name="Forza Horizon" data-category="racing">
-      <img class="game-art" src="images/forza.jpg" alt="Forza Horizon game artwork" loading="lazy">
-      <div class="game-info">
-        <span class="category">RACING</span>
-        <h3>Forza Horizon</h3>
-        <p>Experience exciting racing worlds.</p>
-        <a href="https://forza.net/" target="_blank" rel="noopener">Explore Game ↗</a>
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="Search games..." aria-label="Search games">
+        <select id="categoryFilter" aria-label="Filter games">
+          <option value="all">All games</option>
+          <option value="arcade">Arcade</option>
+          <option value="puzzle">Puzzle</option>
+          <option value="brain">Brain</option>
+          <option value="skill">Skill</option>
+        </select>
       </div>
-    </article>
 
-    <article class="game-card" data-name="eFootball" data-category="sports">
-      <img class="game-art" src="images/efootball.jpg" alt="eFootball game artwork" loading="lazy">
-      <div class="game-info">
-        <span class="category">SPORTS</span>
-        <h3>eFootball</h3>
-        <p>Enjoy the world of football gaming.</p>
-        <a href="https://www.konami.com/efootball/" target="_blank" rel="noopener">Explore Game ↗</a>
+      <div class="game-grid" id="gameGrid">
+        <article class="game-card" data-name="Click Challenge" data-category="arcade">
+          <div class="game-icon">👆</div><span class="tag">ARCADE</span>
+          <h3>Click Challenge</h3><p>Click as fast as you can in 10 seconds!</p>
+          <button class="play-btn" data-game="click">PLAY NOW</button>
+        </article>
+        <article class="game-card" data-name="Reaction Test" data-category="skill">
+          <div class="game-icon">⚡</div><span class="tag">SKILL</span>
+          <h3>Reaction Test</h3><p>Test how quickly you can react.</p>
+          <button class="play-btn" data-game="reaction">PLAY NOW</button>
+        </article>
+        <article class="game-card" data-name="Number Guess" data-category="brain">
+          <div class="game-icon">🔢</div><span class="tag">BRAIN</span>
+          <h3>Number Guess</h3><p>Find the secret number from 1 to 100.</p>
+          <button class="play-btn" data-game="guess">PLAY NOW</button>
+        </article>
+        <article class="game-card" data-name="Rock Paper Scissors" data-category="arcade">
+          <div class="game-icon">✊</div><span class="tag">ARCADE</span>
+          <h3>Rock Paper Scissors</h3><p>Can you beat the computer?</p>
+          <button class="play-btn" data-game="rps">PLAY NOW</button>
+        </article>
+        <article class="game-card" data-name="Memory Match" data-category="puzzle">
+          <div class="game-icon">🧠</div><span class="tag">PUZZLE</span>
+          <h3>Memory Match</h3><p>Find all matching emoji pairs.</p>
+          <button class="play-btn" data-game="memory">PLAY NOW</button>
+        </article>
+        <article class="game-card" data-name="Math Sprint" data-category="brain">
+          <div class="game-icon">➗</div><span class="tag">BRAIN</span>
+          <h3>Math Sprint</h3><p>Solve five quick maths questions.</p>
+          <button class="play-btn" data-game="math">PLAY NOW</button>
+        </article>
+        <article class="game-card" data-name="Color Match" data-category="skill">
+          <div class="game-icon">🎨</div><span class="tag">SKILL</span>
+          <h3>Color Match</h3><p>Choose the correct color.</p>
+          <button class="play-btn" data-game="color">PLAY NOW</button>
+        </article>
+        <article class="game-card" data-name="Typing Race" data-category="skill">
+          <div class="game-icon">⌨️</div><span class="tag">SKILL</span>
+          <h3>Typing Race</h3><p>Type the sentence as quickly as you can.</p>
+          <button class="play-btn" data-game="typing">PLAY NOW</button>
+        </article>
+        <article class="game-card" data-name="Odd One Out" data-category="puzzle">
+          <div class="game-icon">🧐</div><span class="tag">PUZZLE</span>
+          <h3>Odd One Out</h3><p>Find the emoji that is different.</p>
+          <button class="play-btn" data-game="odd">PLAY NOW</button>
+        </article>
+        <article class="game-card" data-name="Quick Count" data-category="brain">
+          <div class="game-icon">🔍</div><span class="tag">BRAIN</span>
+          <h3>Quick Count</h3><p>Count the emojis and pick the answer.</p>
+          <button class="play-btn" data-game="count">PLAY NOW</button>
+        </article>
       </div>
-    </article>
+      <p id="noResults" class="no-results" hidden>No games found. Try another search.</p>
+    </section>
 
-    <article class="game-card" data-name="Valorant" data-category="action">
-      <img class="game-art" src="images/valorant.jpg" alt="Valorant game artwork" loading="lazy">
-      <div class="game-info">
-        <span class="category">ACTION</span>
-        <h3>VALORANT</h3>
-        <p>Explore a competitive tactical game.</p>
-        <a href="https://playvalorant.com/" target="_blank" rel="noopener">Explore Game ↗</a>
-      </div>
-    </article>
+    <section class="about-section" id="about">
+      <p class="eyebrow">THE WORLD OF SPIDEE_DEN</p>
+      <h2>Gaming is for <span>Everyone!</span></h2>
+      <p>Spidee_Den is a fun place to play mini-games, test your skills and enjoy a little friendly challenge.</p>
+    </section>
+  </main>
 
-    <article class="game-card" data-name="Roblox" data-category="other">
-      <img class="game-art" src="images/roblox.jpg" alt="Roblox game artwork" loading="lazy">
-      <div class="game-info">
-        <span class="category">SANDBOX</span>
-        <h3>Roblox</h3>
-        <p>Discover creative gaming experiences.</p>
-        <a href="https://www.roblox.com/" target="_blank" rel="noopener">Explore Game ↗</a>
-      </div>
-    </article>
+  <footer>
+    <a class="logo" href="#">Spidee<span>_Den</span></a>
+    <p>Made for fun. Keep playing, keep learning.</p>
+    <p class="copyright">© <span id="year"></span> Spidee_Den</p>
+  </footer>
 
-  </div>
-  <p id="noResults" hidden>No games found. Try another search!</p>
-</section>
-
-<section class="challenge section" id="challenge">
-  <div class="section-heading">
-    <p class="tag">TEST YOUR SPEED</p>
-    <h2>CLICK <span>CHALLENGE</span></h2>
-    <p>Click the button as many times as possible in 10 seconds!</p>
+  <div class="modal" id="gameModal" aria-hidden="true">
+    <div class="modal-box">
+      <button id="closeModal" class="close-btn" aria-label="Close game">✕</button>
+      <p class="eyebrow">SPIDEE_DEN ARCADE</p>
+      <h2 id="gameTitle">Game</h2>
+      <div id="gameArea"></div>
+    </div>
   </div>
 
-  <div class="challenge-box">
-    <div id="timer">10</div>
-    <div id="score">Score: 0</div>
-    <button id="clickBtn">START GAME</button>
-    <p id="gameMessage">Ready to play?</p>
-  </div>
-</section>
-
-<section class="section" id="videos">
-  <div class="section-heading">
-    <p class="tag">WATCH AND ENJOY</p>
-    <h2>GAMING <span>VIDEOS</span></h2>
-  </div>
-  <div class="video-box">
-    <div class="video-icon">▶</div>
-    <h3>PixelStorm Gaming on YouTube</h3>
-    <p>Gaming videos, gameplay and highlights coming soon.</p>
-    <a href="https://www.youtube.com/" target="_blank" rel="noopener" class="primary-btn">VISIT YOUTUBE ↗</a>
-  </div>
-</section>
-
-<section class="about section" id="about">
-  <div class="section-heading">
-    <p class="tag">WHO WE ARE</p>
-    <h2>ABOUT <span>PIXELSTORM</span></h2>
-  </div>
-  <p>PixelStorm Gaming is a gaming website created for people who love exploring games, gaming content and fun challenges. Our goal is to build a community around gaming and creativity.</p>
-</section>
-</main>
-
-<footer>
-  <a href="#" class="logo">PIXEL<span>STORM</span></a>
-  <p>© <span id="year"></span> PixelStorm Gaming. All rights reserved.</p>
-  <p>Made with ❤️ by PixelStorm</p>
-</footer>
-
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
