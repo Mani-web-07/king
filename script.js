@@ -1,144 +1,135 @@
 
-// Mobile navigation
+/* PIXELSTORM GAMING - FIXED JAVASCRIPT */
+
+// MOBILE MENU
 const menuBtn = document.getElementById("menuBtn");
-const navMenu = document.getElementById("navMenu");
+const nav = document.getElementById("nav");
 
 menuBtn.addEventListener("click", () => {
-  navMenu.classList.toggle("open");
-  menuBtn.textContent = navMenu.classList.contains("open") ? "✕" : "☰";
+  nav.classList.toggle("show");
 });
 
-navMenu.querySelectorAll("a").forEach(link => {
+document.querySelectorAll(".nav a").forEach(link => {
   link.addEventListener("click", () => {
-    navMenu.classList.remove("open");
-    menuBtn.textContent = "☰";
+    nav.classList.remove("show");
   });
 });
 
-// Dark and light theme
+
+// DARK / LIGHT MODE
 const themeBtn = document.getElementById("themeBtn");
 
-if (localStorage.getItem("spidee-theme") === "light") {
-  document.body.classList.add("light");
-  themeBtn.textContent = "🌙";
+let theme = "dark";
+
+try {
+  theme = localStorage.getItem("pixelstorm-theme") || "dark";
+} catch (error) {}
+
+function setTheme() {
+  document.body.classList.toggle("light", theme === "light");
+  themeBtn.textContent = theme === "light" ? "🌙" : "☀️";
 }
+
+setTheme();
 
 themeBtn.addEventListener("click", () => {
-  document.body.classList.toggle("light");
+  theme = theme === "dark" ? "light" : "dark";
+  setTheme();
 
-  const lightMode = document.body.classList.contains("light");
-  themeBtn.textContent = lightMode ? "🌙" : "☀️";
-
-  localStorage.setItem("spidee-theme", lightMode ? "light" : "dark");
+  try {
+    localStorage.setItem("pixelstorm-theme", theme);
+  } catch (error) {}
 });
 
-// Game search and category filters
-const searchInput = document.getElementById("searchInput");
-const gameCards = document.querySelectorAll(".game-card");
-const filterButtons = document.querySelectorAll(".filter");
-const noResults = document.getElementById("noResults");
 
-let selectedCategory = "all";
-
-function filterGames() {
-  const searchText = searchInput.value.toLowerCase();
-  let visibleCount = 0;
-
-  gameCards.forEach(card => {
-    const name = card.dataset.name.toLowerCase();
-    const category = card.dataset.category;
-
-    const matchesSearch = name.includes(searchText);
-    const matchesCategory =
-      selectedCategory === "all" || category === selectedCategory;
-
-    const visible = matchesSearch && matchesCategory;
-
-    card.hidden = !visible;
-    if (visible) visibleCount++;
-  });
-
-  noResults.hidden = visibleCount !== 0;
-}
-
-searchInput.addEventListener("input", filterGames);
-
-filterButtons.forEach(button => {
-  button.addEventListener("click", () => {
-    filterButtons.forEach(item => item.classList.remove("active"));
-    button.classList.add("active");
-
-    selectedCategory = button.dataset.category;
-    filterGames();
-  });
-});
-
-// Click challenge
-const startBtn = document.getElementById("startBtn");
+// CLICK CHALLENGE GAME
 const clickBtn = document.getElementById("clickBtn");
-const timeDisplay = document.getElementById("time");
 const scoreDisplay = document.getElementById("score");
+const timeDisplay = document.getElementById("time");
 const bestDisplay = document.getElementById("best");
 const gameMessage = document.getElementById("gameMessage");
 
 let score = 0;
 let timeLeft = 10;
-let gameRunning = false;
+let best = 0;
+let running = false;
 let timer = null;
 
-let best = Number(localStorage.getItem("spidee-best") || 0);
+try {
+  best = Number(localStorage.getItem("pixelstorm-best") || 0);
+} catch (error) {}
+
 bestDisplay.textContent = best;
 
+function updateDisplay() {
+  scoreDisplay.textContent = score;
+  timeDisplay.textContent = timeLeft;
+  bestDisplay.textContent = best;
+}
+
 function startGame() {
-  if (gameRunning) return;
+  if (running) return;
+
+  clearInterval(timer);
 
   score = 0;
   timeLeft = 10;
-  gameRunning = true;
+  running = true;
 
-  scoreDisplay.textContent = score;
-  timeDisplay.textContent = timeLeft;
-  gameMessage.textContent = "Go! Click as fast as you can!";
-  startBtn.disabled = true;
-  clickBtn.disabled = false;
+  updateDisplay();
+
+  clickBtn.textContent = "CLICK NOW! ⚡";
+  gameMessage.textContent = "Game started! Be fast!";
 
   timer = setInterval(() => {
     timeLeft--;
-    timeDisplay.textContent = timeLeft;
+    updateDisplay();
 
     if (timeLeft <= 0) {
-      endGame();
+      finishGame();
     }
   }, 1000);
 }
 
-function endGame() {
+function finishGame() {
   clearInterval(timer);
-  gameRunning = false;
 
-  clickBtn.disabled = true;
-  startBtn.disabled = false;
+  running = false;
+
+  clickBtn.textContent = "PLAY AGAIN";
 
   if (score > best) {
     best = score;
-    localStorage.setItem("spidee-best", best);
-    bestDisplay.textContent = best;
-    gameMessage.textContent = `New best score: ${score}! Amazing!`;
+
+    try {
+      localStorage.setItem("pixelstorm-best", best);
+    } catch (error) {}
+
+    gameMessage.textContent =
+      "🏆 NEW BEST SCORE! You scored " + score + "!";
   } else {
-    gameMessage.textContent = `Time's up! Your score: ${score}.`;
+    gameMessage.textContent =
+      "Game over! Your score: " + score;
   }
 
-  startBtn.textContent = "Play Again";
+  updateDisplay();
 }
 
-startBtn.addEventListener("click", startGame);
-
 clickBtn.addEventListener("click", () => {
-  if (!gameRunning) return;
+  if (!running) {
+    startGame();
+    return;
+  }
 
   score++;
-  scoreDisplay.textContent = score;
+  updateDisplay();
 });
 
-// Footer year
-document.getElementById("year").textContent = new Date().getFullYear();
+
+// COPYRIGHT YEAR
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+
+// WEBSITE READY
+console.log("PixelStorm Gaming loaded successfully!");
