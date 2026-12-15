@@ -4,168 +4,116 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080b16">
-  <title>PixelStorm Gaming</title>
+  <meta name="theme-color" content="#080d1c">
+  <title>Spidee_Den Gaming</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="topbar">
+    <a class="logo" href="#home">🎮 Spidee_Den</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <nav id="nav">
+      <a href="#home">Home</a>
+      <a href="#games">Games</a>
+      <a href="#youtube">YouTube</a>
+      <button id="themeBtn" class="theme-btn">☀️ Theme</button>
+    </nav>
+  </header>
 
-<header class="header">
-  <a href="#home" class="logo">PIXEL<span>STORM</span></a>
-
-  <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
-
-  <nav class="nav" id="nav">
-    <a href="#home">Home</a>
-    <a href="#games">Our Games</a>
-    <a href="#videos">YouTube</a>
-    <a href="#about">About</a>
-  </nav>
-
-  <button class="theme-btn" id="themeBtn" aria-label="Change theme">☀️</button>
-</header>
-
-<main>
-
-<section class="hero" id="home">
-  <div class="hero-content">
-    <span class="tag">WELCOME TO PIXELSTORM</span>
-    <h1>YOUR GAME.<br><span>YOUR WORLD.</span></h1>
-    <p>Discover and play original mini-games created by PixelStorm.</p>
-
-    <div class="hero-buttons">
-      <a href="#games" class="btn primary">PLAY NOW</a>
-      <a href="https://www.youtube.com/@Spidee_Den"
-         class="btn secondary"
-         target="_blank"
-         rel="noopener noreferrer">MY YOUTUBE</a>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="games">
-  <div class="section-heading">
-    <span class="tag">PIXELSTORM ORIGINALS</span>
-    <h2>OUR <span>GAMES</span></h2>
-    <p>Games made for our gaming community.</p>
-  </div>
-
-  <div class="game-grid">
-
-    <article class="game-card">
-      <div class="game-art">⚡</div>
-      <div class="card-content">
-        <span class="category">ARCADE</span>
-        <h3>Click Challenge</h3>
-        <p>Test your speed! How many times can you click in 10 seconds?</p>
-        <a href="#click-game" class="card-link">PLAY GAME ↓</a>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">WELCOME TO THE GAMING ZONE</p>
+        <h1>PLAY. <span>COMPETE.</span> HAVE FUN.</h1>
+        <p>Play free mini-games made for Spidee_Den. Challenge your friends and beat your high scores!</p>
+        <a class="primary-btn" href="#games">PLAY GAMES ↓</a>
+        <a class="secondary-btn" href="https://www.youtube.com/@Spidee_Den" target="_blank" rel="noopener">MY YOUTUBE ↗</a>
       </div>
-    </article>
+      <div class="hero-art" aria-hidden="true">🎮</div>
+    </section>
 
-    <article class="game-card coming-soon">
-      <div class="game-art">🚀</div>
-      <div class="card-content">
-        <span class="category">COMING SOON</span>
-        <h3>Space Adventure</h3>
-        <p>A new PixelStorm original game is in development.</p>
-        <span class="card-link">COMING SOON</span>
+    <section class="section" id="games">
+      <p class="eyebrow">CHOOSE YOUR GAME</p>
+      <h2>Our Mini Games</h2>
+      <p class="section-intro">Pick a game and start playing!</p>
+
+      <div class="game-grid">
+        <article class="game-card">
+          <div class="game-icon">⚡</div>
+          <h3>Click Challenge</h3>
+          <p>Click as fast as you can in 10 seconds.</p>
+          <a href="#click-game" class="primary-btn">PLAY NOW</a>
+        </article>
+        <article class="game-card">
+          <div class="game-icon">🔢</div>
+          <h3>Number Guess</h3>
+          <p>Can you guess the secret number?</p>
+          <a href="#guess-game" class="primary-btn">PLAY NOW</a>
+        </article>
+        <article class="game-card">
+          <div class="game-icon">✊</div>
+          <h3>Rock Paper Scissors</h3>
+          <p>Challenge the computer in this classic game.</p>
+          <a href="#rps-game" class="primary-btn">PLAY NOW</a>
+        </article>
       </div>
-    </article>
+    </section>
 
-    <article class="game-card coming-soon">
-      <div class="game-art">🧩</div>
-      <div class="card-content">
-        <span class="category">COMING SOON</span>
-        <h3>Brain Puzzle</h3>
-        <p>Challenge your thinking with our upcoming puzzle game.</p>
-        <span class="card-link">COMING SOON</span>
+    <section class="section game-area" id="click-game">
+      <p class="eyebrow">GAME 01</p>
+      <h2>⚡ Click Challenge</h2>
+      <p>Press start, then click the big button as many times as possible in 10 seconds.</p>
+      <div class="stats">
+        <div><span id="clickScore">0</span><small>Score</small></div>
+        <div><span id="timeLeft">10</span><small>Seconds</small></div>
+        <div><span id="bestScore">0</span><small>Best</small></div>
       </div>
-    </article>
+      <button class="primary-btn game-button" id="clickBtn">START GAME</button>
+      <p id="clickMessage" class="message" aria-live="polite">Ready? Let's play!</p>
+    </section>
 
-  </div>
-</section>
+    <section class="section game-area" id="guess-game">
+      <p class="eyebrow">GAME 02</p>
+      <h2>🔢 Number Guess</h2>
+      <p>I'm thinking of a number from 1 to 20. Can you find it?</p>
+      <div class="guess-controls">
+        <input id="guessInput" type="number" min="1" max="20" placeholder="Enter 1–20">
+        <button class="primary-btn" id="guessBtn">GUESS</button>
+        <button class="secondary-btn" id="resetGuessBtn">NEW NUMBER</button>
+      </div>
+      <p id="guessMessage" class="message" aria-live="polite">Enter a number to begin!</p>
+      <p>Attempts: <strong id="attempts">0</strong></p>
+    </section>
 
-<section class="section mini-section" id="click-game">
-  <div class="section-heading">
-    <span class="tag">PLAY PIXELSTORM ORIGINALS</span>
-    <h2>CLICK <span>CHALLENGE</span></h2>
-    <p>Click as fast as possible before time runs out!</p>
-  </div>
+    <section class="section game-area" id="rps-game">
+      <p class="eyebrow">GAME 03</p>
+      <h2>✊ Rock Paper Scissors</h2>
+      <p>Choose your move and play against the computer.</p>
+      <div class="rps-buttons">
+        <button class="choice-btn" data-choice="rock">✊ Rock</button>
+        <button class="choice-btn" data-choice="paper">✋ Paper</button>
+        <button class="choice-btn" data-choice="scissors">✌️ Scissors</button>
+      </div>
+      <p id="rpsMessage" class="message" aria-live="polite">Make your move!</p>
+      <p>Your wins: <strong id="wins">0</strong> | Computer wins: <strong id="losses">0</strong></p>
+    </section>
 
-  <div class="mini-card">
-    <div class="game-symbol">⚡</div>
-    <h3>10 SECOND CHALLENGE</h3>
-    <p class="instructions">Press start, then click as quickly as you can.</p>
-
-    <div class="score-box">
+    <section class="youtube-section" id="youtube">
       <div>
-        <small>SCORE</small>
-        <strong id="score">0</strong>
+        <p class="eyebrow">WATCH MORE</p>
+        <h2>Subscribe to Spidee_Den</h2>
+        <p>Visit my YouTube channel for gaming videos and more!</p>
+        <a class="youtube-btn" href="https://www.youtube.com/@Spidee_Den" target="_blank" rel="noopener">▶ VISIT MY YOUTUBE CHANNEL</a>
       </div>
-      <div>
-        <small>TIME</small>
-        <strong id="time">10</strong>
-      </div>
-      <div>
-        <small>BEST</small>
-        <strong id="best">0</strong>
-      </div>
-    </div>
+      <div class="youtube-icon">▶</div>
+    </section>
+  </main>
 
-    <button id="clickBtn" class="click-game-btn">START GAME</button>
+  <footer>
+    <p>© <span id="year"></span> Spidee_Den Gaming. Made for fun!</p>
+    <a href="#home">Back to top ↑</a>
+  </footer>
 
-    <p id="gameMessage" class="game-message" aria-live="polite">
-      Ready to play?
-    </p>
-  </div>
-</section>
-
-<section class="section video-section" id="videos">
-  <div class="section-heading">
-    <span class="tag">WATCH OUR CONTENT</span>
-    <h2>MY <span>YOUTUBE</span></h2>
-    <p>Watch gaming videos and join the community.</p>
-  </div>
-
-  <div class="video-card">
-    <div class="youtube-icon">▶</div>
-    <h3>Spidee_Den</h3>
-    <p>Gaming videos, gameplay and entertainment.</p>
-
-    <a href="https://www.youtube.com/@Spidee_Den"
-       target="_blank"
-       rel="noopener noreferrer"
-       class="btn youtube-btn">
-       SUBSCRIBE ON YOUTUBE ↗
-    </a>
-  </div>
-</section>
-
-<section class="section about-section" id="about">
-  <div class="section-heading">
-    <span class="tag">WHO WE ARE</span>
-    <h2>ABOUT <span>US</span></h2>
-  </div>
-
-  <p class="about-text">
-    PixelStorm Gaming is an independent gaming project.
-    We create original browser games and share gaming content.
-    Our mission is to make gaming fun and accessible.
-  </p>
-</section>
-
-</main>
-
-<footer class="footer">
-  <a href="#home" class="logo">PIXEL<span>STORM</span></a>
-  <p>Made with ❤️ by PixelStorm.</p>
-  <p>© <span id="year"></span> PixelStorm Gaming</p>
-  <a href="https://www.youtube.com/@Spidee_Den"
-     target="_blank" rel="noopener noreferrer">
-     YouTube Channel
-  </a>
-</footer>
-
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
