@@ -2,119 +2,395 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d1c">
-  <title>Spidee_Den Gaming</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spidee_Den Gaming</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --bg:#080d1c;--panel:#121c33;--text:#fff;
+ --muted:#aab5cc;--accent:#795cff;--green:#17d9bd;
+ --border:#293653
+}
+body{
+ font-family:Arial,sans-serif;background:var(--bg);
+ color:var(--text);line-height:1.6
+}
+body.light{
+ --bg:#f2f4fa;--panel:#fff;--text:#172039;
+ --muted:#59647b;--border:#d8deeb
+}
+header{
+ background:var(--panel);padding:15px 6%;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:15px;position:sticky;top:0;
+ z-index:10;border-bottom:1px solid var(--border)
+}
+.logo{font-size:22px;font-weight:bold;color:var(--green)}
+nav{display:flex;align-items:center;gap:18px}
+nav a{color:var(--text);text-decoration:none;font-weight:bold}
+button,a{font-family:inherit}
+button{cursor:pointer}
+.menu{display:none}
+.theme,.menu{
+ background:transparent;color:var(--text);
+ border:1px solid var(--border);padding:9px 13px;
+ border-radius:8px
+}
+.hero{
+ padding:75px 8%;text-align:center;
+ background:radial-gradient(circle,#34216c 0%,var(--bg) 70%)
+}
+.hero h1{font-size:clamp(35px,7vw,65px);line-height:1.2}
+.hero h1 span{color:var(--green)}
+.hero p{color:var(--muted);margin:18px auto;max-width:550px}
+.section{padding:55px 7%;text-align:center;scroll-margin-top:85px}
+h2{font-size:30px;margin-bottom:10px}
+.subtitle{color:var(--muted);margin-bottom:25px}
+.btn{
+ display:inline-block;background:var(--accent);
+ color:white;border:0;border-radius:9px;
+ padding:12px 19px;font-weight:bold;text-decoration:none;
+ margin:5px
+}
+.btn:hover{opacity:.85}
+.secondary{background:#263451}
+.grid{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:18px;margin-top:25px
+}
+.card,.game{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:15px;padding:25px
+}
+.card .emoji{font-size:45px}
+.card p{color:var(--muted);margin:10px 0 15px}
+.game{max-width:750px;margin:20px auto}
+.scoreboard{
+ display:flex;justify-content:center;gap:12px;
+ margin:20px 0;flex-wrap:wrap
+}
+.scorebox{
+ background:var(--bg);border:1px solid var(--border);
+ border-radius:10px;padding:12px 22px;min-width:95px
+}
+.scorebox strong{display:block;font-size:25px;color:var(--green)}
+.scorebox small{color:var(--muted)}
+.message{margin:18px 0;color:var(--green);font-weight:bold;min-height:28px}
+input{
+ width:130px;padding:12px;border-radius:8px;
+ border:1px solid var(--border);background:var(--bg);
+ color:var(--text);font-size:16px
+}
+.choices{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:20px}
+.choice{
+ background:var(--bg);color:var(--text);
+ border:1px solid var(--border);padding:14px 18px;
+ border-radius:10px;font-size:17px
+}
+.choice:hover{border-color:var(--green)}
+.youtube{
+ margin:35px 7%;padding:40px 20px;
+ background:#291d50;border-radius:16px;text-align:center
+}
+.youtube h2{color:white}
+.youtube p{color:#ddd;margin:12px}
+.youtube a{background:#ed3434}
+footer{
+ text-align:center;padding:25px;color:var(--muted);
+ border-top:1px solid var(--border)
+}
+@media(max-width:700px){
+ header{flex-wrap:wrap}
+ .menu{display:block}
+ nav{display:none;width:100%;flex-direction:column;align-items:stretch}
+ nav.open{display:flex}
+ nav a,nav button{padding:10px}
+ .grid{grid-template-columns:1fr}
+ .hero{padding:55px 6%}
+ .section{padding:40px 5%}
+}
+</style>
 </head>
+
 <body>
-  <header class="topbar">
-    <a class="logo" href="#home">🎮 Spidee_Den</a>
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
-    <nav id="nav">
-      <a href="#home">Home</a>
-      <a href="#games">Games</a>
-      <a href="#youtube">YouTube</a>
-      <button id="themeBtn" class="theme-btn">☀️ Theme</button>
-    </nav>
-  </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <p class="eyebrow">WELCOME TO THE GAMING ZONE</p>
-        <h1>PLAY. <span>COMPETE.</span> HAVE FUN.</h1>
-        <p>Play free mini-games made for Spidee_Den. Challenge your friends and beat your high scores!</p>
-        <a class="primary-btn" href="#games">PLAY GAMES ↓</a>
-        <a class="secondary-btn" href="https://www.youtube.com/@Spidee_Den" target="_blank" rel="noopener">MY YOUTUBE ↗</a>
-      </div>
-      <div class="hero-art" aria-hidden="true">🎮</div>
-    </section>
+<header>
+ <div class="logo">🎮 Spidee_Den</div>
+ <button class="menu" id="menuBtn">☰ Menu</button>
+ <nav id="navigation">
+  <a href="#home">Home</a>
+  <a href="#games">Games</a>
+  <a href="#click">Click Game</a>
+  <a href="#youtube">YouTube</a>
+  <button class="theme" id="themeBtn">🌙 Theme</button>
+ </nav>
+</header>
 
-    <section class="section" id="games">
-      <p class="eyebrow">CHOOSE YOUR GAME</p>
-      <h2>Our Mini Games</h2>
-      <p class="section-intro">Pick a game and start playing!</p>
+<section class="hero" id="home">
+ <h1>WELCOME TO <span>SPIDEE_DEN</span></h1>
+ <p>Your gaming world! Play fun mini-games, beat your scores and enjoy.</p>
+ <a class="btn" href="#games">🎮 PLAY GAMES</a>
+ <a class="btn secondary" href="https://www.youtube.com/@Spidee_Den" target="_blank" rel="noopener">▶ YOUTUBE</a>
+</section>
 
-      <div class="game-grid">
-        <article class="game-card">
-          <div class="game-icon">⚡</div>
-          <h3>Click Challenge</h3>
-          <p>Click as fast as you can in 10 seconds.</p>
-          <a href="#click-game" class="primary-btn">PLAY NOW</a>
-        </article>
-        <article class="game-card">
-          <div class="game-icon">🔢</div>
-          <h3>Number Guess</h3>
-          <p>Can you guess the secret number?</p>
-          <a href="#guess-game" class="primary-btn">PLAY NOW</a>
-        </article>
-        <article class="game-card">
-          <div class="game-icon">✊</div>
-          <h3>Rock Paper Scissors</h3>
-          <p>Challenge the computer in this classic game.</p>
-          <a href="#rps-game" class="primary-btn">PLAY NOW</a>
-        </article>
-      </div>
-    </section>
+<section class="section" id="games">
+ <h2>🎯 Choose Your Game</h2>
+ <p class="subtitle">Select any game and start playing!</p>
 
-    <section class="section game-area" id="click-game">
-      <p class="eyebrow">GAME 01</p>
-      <h2>⚡ Click Challenge</h2>
-      <p>Press start, then click the big button as many times as possible in 10 seconds.</p>
-      <div class="stats">
-        <div><span id="clickScore">0</span><small>Score</small></div>
-        <div><span id="timeLeft">10</span><small>Seconds</small></div>
-        <div><span id="bestScore">0</span><small>Best</small></div>
-      </div>
-      <button class="primary-btn game-button" id="clickBtn">START GAME</button>
-      <p id="clickMessage" class="message" aria-live="polite">Ready? Let's play!</p>
-    </section>
+ <div class="grid">
+  <div class="card">
+   <div class="emoji">⚡</div>
+   <h3>Click Challenge</h3>
+   <p>Click as many times as possible in 10 seconds.</p>
+   <a class="btn" href="#click">PLAY</a>
+  </div>
 
-    <section class="section game-area" id="guess-game">
-      <p class="eyebrow">GAME 02</p>
-      <h2>🔢 Number Guess</h2>
-      <p>I'm thinking of a number from 1 to 20. Can you find it?</p>
-      <div class="guess-controls">
-        <input id="guessInput" type="number" min="1" max="20" placeholder="Enter 1–20">
-        <button class="primary-btn" id="guessBtn">GUESS</button>
-        <button class="secondary-btn" id="resetGuessBtn">NEW NUMBER</button>
-      </div>
-      <p id="guessMessage" class="message" aria-live="polite">Enter a number to begin!</p>
-      <p>Attempts: <strong id="attempts">0</strong></p>
-    </section>
+  <div class="card">
+   <div class="emoji">🔢</div>
+   <h3>Number Guess</h3>
+   <p>Guess the secret number between 1 and 20.</p>
+   <a class="btn" href="#number">PLAY</a>
+  </div>
 
-    <section class="section game-area" id="rps-game">
-      <p class="eyebrow">GAME 03</p>
-      <h2>✊ Rock Paper Scissors</h2>
-      <p>Choose your move and play against the computer.</p>
-      <div class="rps-buttons">
-        <button class="choice-btn" data-choice="rock">✊ Rock</button>
-        <button class="choice-btn" data-choice="paper">✋ Paper</button>
-        <button class="choice-btn" data-choice="scissors">✌️ Scissors</button>
-      </div>
-      <p id="rpsMessage" class="message" aria-live="polite">Make your move!</p>
-      <p>Your wins: <strong id="wins">0</strong> | Computer wins: <strong id="losses">0</strong></p>
-    </section>
+  <div class="card">
+   <div class="emoji">✊</div>
+   <h3>Rock Paper Scissors</h3>
+   <p>Play against the computer.</p>
+   <a class="btn" href="#rps">PLAY</a>
+  </div>
+ </div>
+</section>
 
-    <section class="youtube-section" id="youtube">
-      <div>
-        <p class="eyebrow">WATCH MORE</p>
-        <h2>Subscribe to Spidee_Den</h2>
-        <p>Visit my YouTube channel for gaming videos and more!</p>
-        <a class="youtube-btn" href="https://www.youtube.com/@Spidee_Den" target="_blank" rel="noopener">▶ VISIT MY YOUTUBE CHANNEL</a>
-      </div>
-      <div class="youtube-icon">▶</div>
-    </section>
-  </main>
+<section class="section" id="click">
+ <div class="game">
+  <h2>⚡ Click Challenge</h2>
+  <p>Click the button quickly before time runs out!</p>
 
-  <footer>
-    <p>© <span id="year"></span> Spidee_Den Gaming. Made for fun!</p>
-    <a href="#home">Back to top ↑</a>
-  </footer>
+  <div class="scoreboard">
+   <div class="scorebox"><strong id="score">0</strong><small>Score</small></div>
+   <div class="scorebox"><strong id="time">10</strong><small>Time</small></div>
+   <div class="scorebox"><strong id="best">0</strong><small>Best</small></div>
+  </div>
 
-  <script src="script.js"></script>
+  <button class="btn" id="clickBtn">START GAME</button>
+  <p class="message" id="clickMessage">Ready to play?</p>
+ </div>
+</section>
+
+<section class="section" id="number">
+ <div class="game">
+  <h2>🔢 Number Guess</h2>
+  <p>Guess a number between 1 and 20.</p>
+
+  <div style="margin:20px">
+   <input type="number" id="guessInput" min="1" max="20" placeholder="1 - 20">
+   <button class="btn" id="guessBtn">GUESS</button>
+  </div>
+
+  <button class="btn secondary" id="newNumberBtn">NEW GAME</button>
+  <p class="message" id="guessMessage">Enter your guess!</p>
+  <p>Attempts: <strong id="attempts">0</strong></p>
+ </div>
+</section>
+
+<section class="section" id="rps">
+ <div class="game">
+  <h2>✊ Rock Paper Scissors</h2>
+  <p>Choose your move!</p>
+
+  <div class="choices">
+   <button class="choice" data-move="rock">✊ Rock</button>
+   <button class="choice" data-move="paper">✋ Paper</button>
+   <button class="choice" data-move="scissors">✌️ Scissors</button>
+  </div>
+
+  <p class="message" id="rpsMessage">Make your choice!</p>
+  <p>Your wins: <strong id="wins">0</strong></p>
+  <p>Computer wins: <strong id="losses">0</strong></p>
+ </div>
+</section>
+
+<section class="youtube" id="youtube">
+ <h2>▶ Spidee_Den YouTube</h2>
+ <p>Visit my channel for more gaming content!</p>
+ <a class="btn" href="https://www.youtube.com/@Spidee_Den" target="_blank" rel="noopener">SUBSCRIBE / VISIT CHANNEL</a>
+</section>
+
+<footer>
+ <p>© <span id="year"></span> Spidee_Den Gaming</p>
+ <p>Made with ❤️ for gamers</p>
+ <a class="btn secondary" href="#home">BACK TO TOP ↑</a>
+</footer>
+
+<script>
+"use strict";
+
+// MENU
+const menuBtn = document.getElementById("menuBtn");
+const navigation = document.getElementById("navigation");
+
+menuBtn.addEventListener("click", function(){
+ navigation.classList.toggle("open");
+});
+
+navigation.querySelectorAll("a").forEach(function(link){
+ link.addEventListener("click",function(){
+  navigation.classList.remove("open");
+ });
+});
+
+// THEME
+document.getElementById("themeBtn").addEventListener("click",function(){
+ document.body.classList.toggle("light");
+ this.textContent = document.body.classList.contains("light")
+  ? "☀️ Theme" : "🌙 Theme";
+});
+
+// YEAR
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// CLICK GAME
+const clickBtn = document.getElementById("clickBtn");
+const scoreText = document.getElementById("score");
+const timeText = document.getElementById("time");
+const bestText = document.getElementById("best");
+const clickMessage = document.getElementById("clickMessage");
+
+let score = 0;
+let time = 10;
+let running = false;
+let timer = null;
+let best = 0;
+
+try {
+ best = Number(localStorage.getItem("spideeBest")) || 0;
+} catch(e) {}
+
+bestText.textContent = best;
+
+function finishGame(){
+ running = false;
+ clearInterval(timer);
+ clickBtn.textContent = "PLAY AGAIN";
+ clickMessage.textContent = "Time up! Your score: " + score;
+
+ if(score > best){
+  best = score;
+  bestText.textContent = best;
+  try {
+   localStorage.setItem("spideeBest",String(best));
+  } catch(e) {}
+  clickMessage.textContent += " 🏆 New record!";
+ }
+}
+
+clickBtn.addEventListener("click",function(){
+ if(!running){
+  score = 0;
+  time = 10;
+  running = true;
+
+  scoreText.textContent = score;
+  timeText.textContent = time;
+  clickBtn.textContent = "CLICK ME!";
+  clickMessage.textContent = "Go! Go! Go!";
+
+  timer = setInterval(function(){
+   time--;
+   timeText.textContent = time;
+   if(time <= 0) finishGame();
+  },1000);
+
+  return;
+ }
+
+ score++;
+ scoreText.textContent = score;
+});
+
+// NUMBER GUESS
+const guessInput = document.getElementById("guessInput");
+const guessMessage = document.getElementById("guessMessage");
+const attemptsText = document.getElementById("attempts");
+
+let secret = Math.floor(Math.random()*20)+1;
+let attempts = 0;
+let solved = false;
+
+document.getElementById("guessBtn").addEventListener("click",function(){
+ if(solved){
+  guessMessage.textContent = "Start a new game first!";
+  return;
+ }
+
+ const value = Number(guessInput.value);
+
+ if(guessInput.value.trim() === "" ||
+    !Number.isInteger(value) || value < 1 || value > 20){
+  guessMessage.textContent = "Enter a whole number from 1 to 20.";
+  return;
+ }
+
+ attempts++;
+ attemptsText.textContent = attempts;
+
+ if(value === secret){
+  guessMessage.textContent = "🎉 Correct! You won in " + attempts + " attempts!";
+  solved = true;
+ }else if(value < secret){
+  guessMessage.textContent = "Too low! Try a bigger number.";
+ }else{
+  guessMessage.textContent = "Too high! Try a smaller number.";
+ }
+
+ guessInput.value = "";
+});
+
+guessInput.addEventListener("keydown",function(event){
+ if(event.key === "Enter"){
+  document.getElementById("guessBtn").click();
+ }
+});
+
+document.getElementById("newNumberBtn").addEventListener("click",function(){
+ secret = Math.floor(Math.random()*20)+1;
+ attempts = 0;
+ solved = false;
+ attemptsText.textContent = 0;
+ guessInput.value = "";
+ guessMessage.textContent = "New number generated. Good luck!";
+});
+
+// ROCK PAPER SCISSORS
+let wins = 0;
+let losses = 0;
+
+document.querySelectorAll(".choice").forEach(function(button){
+ button.addEventListener("click",function(){
+  const player = this.dataset.move;
+  const moves = ["rock","paper","scissors"];
+  const computer = moves[Math.floor(Math.random()*3)];
+
+  if(player === computer){
+   rpsMessage.textContent = "Draw! Both chose " + player + ".";
+  }else if(
+   (player === "rock" && computer === "scissors") ||
+   (player === "paper" && computer === "rock") ||
+   (player === "scissors" && computer === "paper")
+  ){
+   wins++;
+   document.getElementById("wins").textContent = wins;
+   rpsMessage.textContent = "🎉 You win! Computer chose " + computer + ".";
+  }else{
+   losses++;
+   document.getElementById("losses").textContent = losses;
+   rpsMessage.textContent = "Computer wins! It chose " + computer + ".";
+  }
+ });
+});
+</script>
+
 </body>
 </html>
-
